@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<meta charset="UTF-8">
+<title>Student Management</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:linear-gradient(to right,#74ebd5,#ACB6E5);
+padding:30px;
+}
+
+.container{
+background:white;
+padding:30px;
+border-radius:10px;
+width:700px;
+margin:auto;
+box-shadow:0 0 10px gray;
+}
+
+h1{
+text-align:center;
+}
+
+input{
+padding:10px;
+margin:10px;
+width:200px;
+}
+
+button{
+padding:10px 20px;
+background:green;
+color:white;
+border:none;
+}
+
+table{
+width:100%;
+margin-top:20px;
+border-collapse:collapse;
+}
+
+table,th,td{
+border:1px solid gray;
+}
+
+th,td{
+padding:10px;
+text-align:center;
+}
+
+a{
+text-decoration:none;
+padding:5px 10px;
+color:white;
+border-radius:5px;
+}
+
+.delete{
+background:red;
+}
+
+.edit{
+background:orange;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Student Management System</h1>
+
+<form action="/save" method="post">
+
+<input type="number"
+name="id"
+placeholder="Enter Id">
+
+<input type="text"
+name="name"
+placeholder="Enter Name">
+
+<input type="number"
+name="age"
+placeholder="Enter Age">
+
+<button type="submit">
+Save
+</button>
+
+</form>
+
+<table>
+
+<tr>
+<th>Id</th>
+<th>Name</th>
+<th>Age</th>
+<th>Edit</th>
+<th>Delete</th>
+</tr>
+
+<tr th:each="s : ${students}">
+
+<td th:text="${s.id}"></td>
+
+<td th:text="${s.name}"></td>
+
+<td th:text="${s.age}"></td>
+
+<td>
+<a th:href="@{/edit/{id}(id=${s.id})}"
+class="edit">
+Edit
+</a>
+</td>
+
+<td>
+<a th:href="@{/delete/{id}(id=${s.id})}"
+class="delete">
+Delete
+</a>
+</td>
+
+</tr>
+
+</table>
+
+</div>
+
+</body>
+</html>
